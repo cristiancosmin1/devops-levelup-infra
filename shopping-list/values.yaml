@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: cristiancosmin/shopping-list
-  tag: 552a3c584ba08c2640d5cb5d19bddc44f6bf6efc
+  tag: 0ba5218001954d520cfe09fd0d65d8cd4c1a889c
   pullPolicy: Always
 
 service:
