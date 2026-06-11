@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: {{ include "shopping-list.fullname" . }}
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: {{ include "shopping-list.name" . }}
+
+  template:
+    metadata:
+      labels:
+        app: {{ include "shopping-list.name" . }}
+
+    spec:
+      containers:
+        - name: shopping-list
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: DB_HOST
+              value: "{{ .Values.database.host }}"
+
+            - name: DB_PORT
+              value: "{{ .Values.database.port }}"
+
+            - name: DB_NAME
+              value: "{{ .Values.database.name }}"
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: shopping-list-secret
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: shopping-list-secret
+                  key: DB_PASSWORD

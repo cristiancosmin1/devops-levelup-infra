@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: cristiancosmin/shopping-list
+  tag: v1
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 5000
+
+ingress:
+  enabled: true
+  host: app.local
+
+database:
+  host: postgres-postgresql
+  port: "5432"
+  name: shopping
+  user: postgres
+  password: postgres
